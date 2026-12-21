@@ -1,0 +1,257 @@
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		7FADC74EA5101B4B00000001 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2730;
+				LastUpgradeCheck = 2730;
+			};
+			buildConfigurationList = 7FADC74EA5101B4B00000010;
+			developmentRegion = en;
+			knownRegions = (en, Base);
+			mainGroup = 7FADC74EA5101B4B00000002;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7FADC74EA5101B4B00000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (7FADC74EA5101B4B00000020, 7FADC74EA5101B4B00000030);
+		};
+		7FADC74EA5101B4B00000002 = {
+			isa = PBXGroup;
+			children = (
+				7FADC74EA5101B4B00000004,
+				7FADC74EA5101B4B00000008,
+				7FADC74EA5101B4B00000009,
+				7FADC74EA5101B4B0000000B,
+				7FADC74EA5101B4B00000003,
+			);
+			sourceTree = "<group>";
+		};
+		7FADC74EA5101B4B00000003 = {
+			isa = PBXGroup;
+			children = (7FADC74EA5101B4B00000021, 7FADC74EA5101B4B00000031);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7FADC74EA5101B4B00000004 = {
+			isa = PBXGroup;
+			children = (
+				7FADC74EA5101B4B00000005,
+				7FADC74EA5101B4B00000006,
+				7FADC74EA5101B4B00000007,
+				7FADC74EA5101B4B0000000A,
+			);
+			path = Knife;
+			sourceTree = "<group>";
+		};
+		7FADC74EA5101B4B00000005 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		7FADC74EA5101B4B00000006 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Features;
+			sourceTree = "<group>";
+		};
+		7FADC74EA5101B4B00000007 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Views;
+			sourceTree = "<group>";
+		};
+		7FADC74EA5101B4B00000008 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Design;
+			sourceTree = "<group>";
+		};
+		7FADC74EA5101B4B00000009 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = KnifeTests;
+			sourceTree = "<group>";
+		};
+		7FADC74EA5101B4B0000000A = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = Knife.entitlements;
+			sourceTree = "<group>";
+		};
+		7FADC74EA5101B4B0000000B = {
+			isa = PBXFileReference;
+			lastKnownFileType = net.daringfireball.markdown;
+			path = README.md;
+			sourceTree = "<group>";
+		};
+		7FADC74EA5101B4B00000010 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (7FADC74EA5101B4B00000011, 7FADC74EA5101B4B00000012);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7FADC74EA5101B4B00000011 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CODE_SIGN_IDENTITY = "-";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		7FADC74EA5101B4B00000012 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		7FADC74EA5101B4B00000020 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7FADC74EA5101B4B00000025;
+			buildPhases = (7FADC74EA5101B4B00000022, 7FADC74EA5101B4B00000023, 7FADC74EA5101B4B00000024);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (
+				7FADC74EA5101B4B00000005,
+				7FADC74EA5101B4B00000006,
+				7FADC74EA5101B4B00000007,
+				7FADC74EA5101B4B00000008,
+			);
+			name = Knife;
+			productName = Knife;
+			productReference = 7FADC74EA5101B4B00000021;
+			productType = "com.apple.product-type.application";
+		};
+		7FADC74EA5101B4B00000021 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = Knife.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		7FADC74EA5101B4B00000022 = {
+			isa = PBXSourcesBuildPhase;
+			files = ();
+		};
+		7FADC74EA5101B4B00000023 = {
+			isa = PBXFrameworksBuildPhase;
+			files = ();
+		};
+		7FADC74EA5101B4B00000024 = {
+			isa = PBXResourcesBuildPhase;
+			files = ();
+		};
+		7FADC74EA5101B4B00000025 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (7FADC74EA5101B4B00000026, 7FADC74EA5101B4B00000027);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7FADC74EA5101B4B00000026 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Knife;
+				CODE_SIGN_ENTITLEMENTS = Knife/Knife.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSAppDataUsageDescription = "Knife uses Control Center preferences to hide or restore the System & App Protection Override menu bar icon.";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.dongmin.Knife;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		7FADC74EA5101B4B00000027 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Knife;
+				CODE_SIGN_ENTITLEMENTS = Knife/Knife.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSAppDataUsageDescription = "Knife uses Control Center preferences to hide or restore the System & App Protection Override menu bar icon.";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.dongmin.Knife;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		7FADC74EA5101B4B00000030 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7FADC74EA5101B4B00000035;
+			buildPhases = (7FADC74EA5101B4B00000032, 7FADC74EA5101B4B00000033, 7FADC74EA5101B4B00000034);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (7FADC74EA5101B4B00000006, 7FADC74EA5101B4B00000009);
+			name = KnifeTests;
+			productName = KnifeTests;
+			productReference = 7FADC74EA5101B4B00000031;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		7FADC74EA5101B4B00000031 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = KnifeTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		7FADC74EA5101B4B00000032 = {
+			isa = PBXSourcesBuildPhase;
+			files = ();
+		};
+		7FADC74EA5101B4B00000033 = {
+			isa = PBXFrameworksBuildPhase;
+			files = ();
+		};
+		7FADC74EA5101B4B00000034 = {
+			isa = PBXResourcesBuildPhase;
+			files = ();
+		};
+		7FADC74EA5101B4B00000035 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (7FADC74EA5101B4B00000036, 7FADC74EA5101B4B00000037);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7FADC74EA5101B4B00000036 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.dongmin.KnifeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		7FADC74EA5101B4B00000037 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.dongmin.KnifeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+	};
+	rootObject = 7FADC74EA5101B4B00000001;
+}

@@ -1,0 +1,54 @@
+{
+  "fill": {
+    "automatic-gradient": "extended-srgb:0.175,0.209,0.278,1.00000"
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "Pivots.svg",
+          "name": "Pivots"
+        },
+        {
+          "image-name": "Handle.svg",
+          "name": "Handle"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.65
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.07
+      },
+      "name": "Enamel"
+    },
+    {
+      "layers": [
+        {
+          "image-name": "Frame.svg",
+          "name": "Frame"
+        },
+        {
+          "image-name": "Blade.svg",
+          "name": "Blade"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.68
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.11
+      },
+      "name": "Steel"
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}
