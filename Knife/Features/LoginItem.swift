@@ -1,3 +1,4 @@
+import OSLog
 import Observation
 import ServiceManagement
 
@@ -13,6 +14,7 @@ extension SMAppService: LoginService {}
 @MainActor
 @Observable
 final class LoginItem {
+    private let log = Logger(subsystem: "dev.dongmin.Knife", category: "Login")
     private let service: any LoginService
     private let requestApproval: () -> Void
     private(set) var isEnabled = false
@@ -32,23 +34,26 @@ final class LoginItem {
 
     func setEnabled(_ enabled: Bool) {
         error = nil
-        defer { refresh() }
+        let before = service.status
         do {
-            if enabled {
-                if service.status == .notRegistered { try service.register() }
-                switch service.status {
-                case .requiresApproval:
-                    requestApproval()
-                case .enabled:
-                    break
-                default:
-                    error = "Move Knife to Applications and try again."
-                }
-            } else if service.status == .enabled || service.status == .requiresApproval {
+            if enabled && (before == .notRegistered || before == .notFound) {
+                try service.register()
+            } else if !enabled && (before == .enabled || before == .requiresApproval) {
                 try service.unregister()
             }
         } catch {
             self.error = error.localizedDescription
+        }
+        let after = service.status
+        log.notice("Open at Login requested: \(enabled), status: \(before.rawValue) → \(after.rawValue)")
+        isEnabled = after == .enabled
+        if enabled && after == .requiresApproval {
+            error = nil
+            requestApproval()
+        } else if isEnabled == enabled && after != .requiresApproval {
+            error = nil
+        } else if error == nil {
+            error = "macOS didn’t confirm the change. Check Login Items in System Settings and try again."
         }
     }
 }

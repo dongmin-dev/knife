@@ -71,6 +71,24 @@ struct MenuBarItemsTests {
 }
 
 struct AccessAndProcessTests {
+    @Test func aMissingResponseRefreshesTheMenuBarOnlyOnceUntilDeliveryRecovers() {
+        var recovery = MenuBarRecovery()
+        #expect(recovery.action(for: .received) == .none)
+        #expect(recovery.action(for: .missed) == .reload)
+        #expect(recovery.action(for: .missed) == .reportFailure)
+        #expect(recovery.action(for: .missed) == .reportFailure)
+        #expect(recovery.action(for: .received) == .none)
+        #expect(recovery.action(for: .missed) == .reload)
+    }
+
+    @Test func unavailableDiagnosticsNeverCauseOrRearmAReload() {
+        var recovery = MenuBarRecovery()
+        #expect(recovery.action(for: .unavailable) == .none)
+        #expect(recovery.action(for: .missed) == .reload)
+        #expect(recovery.action(for: .unavailable) == .none)
+        #expect(recovery.action(for: .missed) == .reportFailure)
+    }
+
     @Test func onlyAcceptsTheControlCenterPreferencesFolder() throws {
         let expected = ControlCenterAccess.folder
         #expect(ControlCenterAccess.accepts(expected))

@@ -1,7 +1,7 @@
 import Foundation
 
 enum IconError: LocalizedError {
-    case unsupported, folder, access, format, conflict, save, backup
+    case unsupported, folder, access, format, conflict, save, backup, unresponsive
 
     var errorDescription: String? {
         switch self {
@@ -19,6 +19,8 @@ enum IconError: LocalizedError {
             "The menu bar setting couldn’t be saved. Try again."
         case .backup:
             "Knife couldn’t read the saved icon settings. No changes were made."
+        case .unresponsive:
+            "The setting was saved, but the menu bar didn’t respond. Turn icon hiding off and back on to retry."
         }
     }
 }

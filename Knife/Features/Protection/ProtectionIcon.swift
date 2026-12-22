@@ -11,7 +11,6 @@ final class ProtectionIcon {
     private let log = Logger(subsystem: "dev.dongmin.Knife", category: "MenuBar")
     private var refresh: Task<Void, Error>?
     private var completion: Task<Void, Error>?
-    private var ignoreFileChangesUntil = ContinuousClock.now
     private var requested = false
     private var paused = false
 
@@ -73,7 +72,7 @@ final class ProtectionIcon {
         monitor.stop()
     }
 
-    func screenChanged() {
+    func refreshIfNeeded() {
         guard isEnabled, !paused, access.isOpen, !isChanging else { return }
         if refresh == nil { scheduleRefresh(force: false) }
     }
@@ -82,7 +81,11 @@ final class ProtectionIcon {
         pause()
         completion?.cancel()
         do { try change.finish() } catch { report(error) }
-        access.close()
+        if change.isEnabled {
+            access.close()
+        } else {
+            access.forget()
+        }
     }
 
     private func open() throws {
@@ -93,8 +96,14 @@ final class ProtectionIcon {
     private func observe() {
         monitor.start { [weak self] event in
             guard let self else { return }
-            if event == .itemChanged && (self.isChanging || .now < self.ignoreFileChangesUntil) { return }
-            self.scheduleRefresh()
+            switch event {
+            case .itemChanged:
+                self.refreshIfNeeded()
+            case .agentRestarted:
+                self.scheduleRefresh()
+            case .unresponsive:
+                self.report(IconError.unresponsive)
+            }
         }
     }
 
@@ -115,13 +124,14 @@ final class ProtectionIcon {
     private func apply(hiding: Bool, refresh: Bool = false) {
         self.refresh?.cancel()
         self.refresh = nil
+        if !hiding { monitor.cancelVerification() }
         do {
             try change.begin(hiding: hiding, refresh: refresh)
             isEnabled = hiding
             isChanging = change.isPending
             if isChanging {
                 completion = Task { [weak self] in
-                    try await Task.sleep(for: .milliseconds(1550))
+                    try await Task.sleep(for: .milliseconds(250))
                     self?.finish()
                 }
             } else {
@@ -135,8 +145,10 @@ final class ProtectionIcon {
 
     private func finish() {
         do {
+            let sent = Date()
             try change.finish()
             didChange()
+            if isEnabled && !paused { monitor.verifyDelivery(since: sent) }
         } catch {
             didChange()
             report(error)
@@ -146,12 +158,11 @@ final class ProtectionIcon {
     private func didChange() {
         isChanging = false
         isEnabled = change.isEnabled
-        ignoreFileChangesUntil = .now + .seconds(4)
         if isEnabled {
             if !paused { observe() }
         } else {
             monitor.stop()
-            access.close()
+            access.forget()
         }
     }
 

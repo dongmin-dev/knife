@@ -41,8 +41,10 @@ final class IconChange {
             previous: current, target: hiding ? .hidden : original, firstUse: firstUse, restoring: !hiding)
         pending = update
 
-        if update.needsRefresh(force: refresh) {
-            try write(IconVisibility(menuBar: .visible, host: update.target.host))
+        if update.needsRefresh(force: refresh || firstUse) {
+            var intermediate = update.target
+            intermediate.menuBar = .visible
+            try write(intermediate)
         } else {
             try finish()
         }
@@ -56,14 +58,19 @@ final class IconChange {
     }
 
     private func loadOrSaveOriginal(_ current: IconVisibility) throws -> IconVisibility {
-        if !isEnabled {
-            defaults.set(try PropertyListEncoder().encode(current), forKey: backupKey)
-            return current
-        }
-        guard let data = defaults.data(forKey: backupKey),
-            let saved = try? PropertyListDecoder().decode(IconVisibility.self, from: data)
+        guard isEnabled else { return try save(current) }
+        guard let data = defaults.data(forKey: backupKey) else { throw IconError.backup }
+        let decoder = PropertyListDecoder()
+        if let saved = try? decoder.decode(IconVisibility.self, from: data) { return saved }
+        guard let legacy = try? decoder.decode([String: Visibility].self, from: data),
+            legacy.count == 2, let menuBar = legacy["menuBar"], let host = legacy["host"]
         else { throw IconError.backup }
-        return saved
+        return try save(IconVisibility(menuBar: menuBar, host: host, anyHost: current.anyHost))
+    }
+
+    private func save(_ original: IconVisibility) throws -> IconVisibility {
+        defaults.set(try PropertyListEncoder().encode(original), forKey: backupKey)
+        return original
     }
 
     private func write(_ value: IconVisibility) throws {

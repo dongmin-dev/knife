@@ -1,32 +1,38 @@
 import Foundation
 
 struct IconVisibility: Codable, Equatable {
-    let menuBar: Visibility
+    var menuBar: Visibility
     let host: Visibility
+    let anyHost: Visibility
 
-    static let hidden = Self(menuBar: .hidden, host: .hidden)
+    static let hidden = Self(menuBar: .hidden, host: .hidden, anyHost: .hidden)
 }
 
 struct IconPreferences: IconPreferenceStore {
     private let items: Preference
     private let host: Preference
+    private let anyHost: Preference
 
     init(
         controlCenter: String = ControlCenterAccess.folder.appendingPathComponent("group.com.apple.controlcenter").path,
         agent: String = MenuBarItems.agent
     ) {
         items = Preference(domain: controlCenter, key: "trackedApplications", scope: kCFPreferencesAnyHost)
-        host = Preference(domain: agent, key: "NSStatusItem VisibleCC Item-0", scope: kCFPreferencesCurrentHost)
+        let visibilityKey = "NSStatusItem VisibleCC Item-0"
+        host = Preference(domain: agent, key: visibilityKey, scope: kCFPreferencesCurrentHost)
+        anyHost = Preference(domain: agent, key: visibilityKey, scope: kCFPreferencesAnyHost)
     }
 
     func read() throws -> IconVisibility {
         let menu = try MenuBarItems(data())
-        return try IconVisibility(menuBar: menu.visibility, host: Visibility(host.read()))
+        return try IconVisibility(
+            menuBar: menu.visibility, host: Visibility(host.read()), anyHost: Visibility(anyHost.read()))
     }
 
     func set(_ visibility: IconVisibility) throws {
         let current = try read()
         if current.host != visibility.host { try host.write(visibility.host.value as CFPropertyList?) }
+        if current.anyHost != visibility.anyHost { try anyHost.write(visibility.anyHost.value as CFPropertyList?) }
         try setMenuBar(visibility.menuBar)
         guard try read() == visibility else { throw IconError.save }
     }

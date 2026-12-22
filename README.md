@@ -47,18 +47,18 @@ open -R .build/Build/Products/Release/Knife.app
 
 1. Unzip the download or locate your local build in Finder. Drag **Knife** to **Applications** and open it.
 2. Click the Knife menu bar icon and turn on either fix. All three settings start off.
-3. Choose **Settings…** to enable **Open at Login** or see the last successful Dock repair.
+3. Choose **Settings…** to enable **Open at Login** or see the last successful Dock repair. If macOS asks for approval, allow Knife in **System Settings → General → Login Items**.
 
-Closing Settings keeps Knife running in the menu bar. Its Dock icon appears while Settings is open and may appear briefly during a repair.
+Closing Settings keeps Knife running in the menu bar. Its Dock icon appears while Settings is open and may appear briefly during a repair. When Knife is closed, `open -a Knife --args --settings` opens Settings directly.
 
 ## Icon access
 
-The first time you turn on icon hiding, Knife opens a folder picker. Choose **Allow Access** for the preselected Control Center **Preferences** folder. You can cancel and use Dock repair independently.
+When you turn on icon hiding, choose **Allow Access** for the preselected Control Center **Preferences** folder. Knife uses this folder to change one menu bar item. Dock repair and Open at Login work without this access.
 
-Before removing Knife, turn off **Hide the protection icon** to restore the previous visibility settings. Disable **Open at Login**, then quit Knife. Quitting alone keeps your preferences.
+Turning **Hide the protection icon** off restores the original settings and removes Knife’s saved folder access. Before uninstalling, turn off this switch and **Open at Login**, then quit Knife. Quitting alone keeps your preferences.
 
 > [!NOTE]
-> Icon hiding uses an undocumented macOS 27 preference. The icon may briefly reappear after login or wake, and a macOS update may change how the preference works.
+> Icon hiding uses undocumented macOS 27 preferences. When local diagnostics are available, Knife checks whether the menu bar received the change. If it missed the update, the menu bar may briefly redraw while Knife retries. macOS updates may affect this feature.
 
 ## Development
 

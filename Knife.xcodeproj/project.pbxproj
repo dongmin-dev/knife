@@ -168,13 +168,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = Knife;
 				CODE_SIGN_ENTITLEMENTS = Knife/Knife.entitlements;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSAppDataUsageDescription = "Knife uses Control Center preferences to hide or restore the System & App Protection Override menu bar icon.";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.dongmin.Knife;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
@@ -185,13 +185,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = Knife;
 				CODE_SIGN_ENTITLEMENTS = Knife/Knife.entitlements;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSAppDataUsageDescription = "Knife uses Control Center preferences to hide or restore the System & App Protection Override menu bar icon.";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.dongmin.Knife;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};

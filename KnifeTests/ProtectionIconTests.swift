@@ -50,7 +50,8 @@ struct ProtectionIconTests {
 
     @Test func missingAccessKeepsTheBackupAndLetsTheUserReauthorizeRestoration() throws {
         let storage = try TestDefaults()
-        let backup = try PropertyListEncoder().encode(IconVisibility(menuBar: .inherited, host: .visible))
+        let backup = try PropertyListEncoder().encode(
+            IconVisibility(menuBar: .inherited, host: .visible, anyHost: .inherited))
         storage.store.set(backup, forKey: "originalIconVisibility")
         let icon = ProtectionIcon(defaults: storage.store, preferences: InaccessibleMenu())
         icon.resume()

@@ -1,4 +1,5 @@
 import AppKit
+import OSLog
 
 struct AgentHistory {
     private var seen: [pid_t] = []
@@ -15,7 +16,7 @@ struct AgentHistory {
 @MainActor
 final class MenuBarMonitor {
     enum Event {
-        case agentRestarted, itemChanged
+        case agentRestarted, itemChanged, unresponsive
     }
 
     private let file = FileManager.default.homeDirectoryForCurrentUser
@@ -24,6 +25,9 @@ final class MenuBarMonitor {
     private var observation: NSKeyValueObservation?
     private var source: DispatchSourceFileSystemObject?
     private var retry: Task<Void, Error>?
+    private var verification: Task<Void, Error>?
+    private var recovery = MenuBarRecovery()
+    private let log = Logger(subsystem: "dev.dongmin.Knife", category: "MenuBar")
     private var changed: ((Event) -> Void)?
 
     func start(onChange: @escaping (Event) -> Void) {
@@ -43,9 +47,42 @@ final class MenuBarMonitor {
     func stop() {
         changed = nil
         observation = nil
+        cancelVerification()
         retry?.cancel()
         source?.cancel()
         source = nil
+    }
+
+    func cancelVerification() {
+        verification?.cancel()
+        verification = nil
+    }
+
+    func verifyDelivery(since date: Date) {
+        cancelVerification()
+        guard
+            let agent = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.MenuBarAgent")
+                .first(where: {
+                    $0.executableURL?.path
+                        == "/System/Library/CoreServices/MenuBarAgent.app/Contents/MacOS/MenuBarAgent"
+                        && !$0.isTerminated
+                })
+        else { return }
+        verification = Task { [weak self] in
+            try await Task.sleep(for: .seconds(1))
+            let delivery = await MenuBarDelivery.check(process: agent.processIdentifier, since: date)
+            try Task.checkCancellation()
+            guard let self, self.changed != nil, !agent.isTerminated else { return }
+            switch self.recovery.action(for: delivery) {
+            case .none:
+                self.log.info("Menu bar preference delivery: \(String(describing: delivery), privacy: .public)")
+            case .reload:
+                self.log.notice("Refreshing an unresponsive menu bar")
+                if !agent.terminate() { self.changed?(.unresponsive) }
+            case .reportFailure:
+                self.changed?(.unresponsive)
+            }
+        }
     }
 
     private func agents() -> Set<pid_t> {

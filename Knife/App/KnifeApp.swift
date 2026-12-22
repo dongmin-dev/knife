@@ -18,13 +18,18 @@ struct KnifeApp: App {
                 .navigationTitle("Knife Settings")
                 .onAppear {
                     delegate.dock.settingsVisible = true
-                    delegate.login.refresh()
                     NSApp.activate()
+                }
+                .task {
+                    while !Task.isCancelled {
+                        delegate.login.refresh()
+                        try? await Task.sleep(for: .seconds(2), tolerance: .milliseconds(200))
+                    }
                 }
                 .onDisappear { delegate.dock.settingsVisible = false }
         }
         .windowResizability(.contentSize)
-        .defaultLaunchBehavior(.suppressed)
+        .defaultLaunchBehavior(CommandLine.arguments.contains("--settings") ? .presented : .suppressed)
         .restorationBehavior(.disabled)
     }
 }
@@ -74,7 +79,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidChangeScreenParameters(_ notification: Notification) {
         dock.screenChanged()
-        icon.screenChanged()
+        icon.refreshIfNeeded()
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
